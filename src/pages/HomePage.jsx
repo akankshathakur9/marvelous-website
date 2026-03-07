@@ -357,7 +357,7 @@ const PropertyDetailsModal = ({ open, onClose, property }) => {
 
         <Box sx={{ p: 3 }}>
           <Grid container spacing={3}>
-            <Grid item xs={12} md={8}>
+            <Grid item xs={12}>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                 <LocationOn sx={{ color: '#9b4d3c', mr: 1 }} />
                 <Typography variant="body1" sx={{ fontWeight: 500 }}>
@@ -428,67 +428,6 @@ const PropertyDetailsModal = ({ open, onClose, property }) => {
                   />
                 ))}
               </Box>
-            </Grid>
-
-            <Grid item xs={12} md={4}>
-              <Paper sx={{ p: 3, bgcolor: '#f5f5f5', borderRadius: 2, border: '1px solid #9b4d3c' }}>
-                <Typography variant="h5" sx={{ fontWeight: 700, color: '#9b4d3c', mb: 2 }}>
-                  {property.price}
-                </Typography>
-                {property.originalPrice && (
-                  <Typography variant="body2" color="text.secondary" sx={{ textDecoration: 'line-through', mb: 2 }}>
-                    {property.originalPrice}
-                  </Typography>
-                )}
-
-                <Divider sx={{ my: 2, borderColor: '#9b4d3c' }} />
-
-                <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 2 }}>
-                  Contact Agent
-                </Typography>
-
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-                  <Avatar 
-                    src={property.agent.avatar} 
-                    sx={{ width: 50, height: 50, border: '2px solid #9b4d3c' }}
-                  />
-                  <Box>
-                    <Typography variant="body1" sx={{ fontWeight: 600 }}>
-                      {property.agent.name}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Property Agent
-                    </Typography>
-                  </Box>
-                </Box>
-
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                  <Button
-                    fullWidth
-                    variant="contained"
-                    startIcon={<Phone />}
-                    sx={{
-                      bgcolor: '#9b4d3c',
-                      color: 'white',
-                      '&:hover': { bgcolor: '#7a3b2e' },
-                    }}
-                  >
-                    Call Now
-                  </Button>
-                  <Button
-                    fullWidth
-                    variant="outlined"
-                    startIcon={<Email />}
-                    sx={{
-                      borderColor: '#9b4d3c',
-                      color: '#9b4d3c',
-                      '&:hover': { borderColor: '#7a3b2e', bgcolor: 'rgba(155,77,60,0.05)' },
-                    }}
-                  >
-                    Email Agent
-                  </Button>
-                </Box>
-              </Paper>
             </Grid>
           </Grid>
         </Box>
@@ -652,24 +591,6 @@ const HomePage = () => {
             <Grid item xs={12} md={7}>
               <Fade in={true} timeout={1000}>
                 <Box>
-                  <Slide direction="down" in={true} timeout={800}>
-                    <Chip
-                      label="EST. 2011"
-                      sx={{
-                        bgcolor: 'rgba(212,155,123,0.15)',
-                        color: '#d49b7b',
-                        mb: 3,
-                        fontWeight: 600,
-                        border: '1px solid rgba(212,155,123,0.3)',
-                        animation: 'glow 2s ease-in-out infinite',
-                        '@keyframes glow': {
-                          '0%, 100%': { boxShadow: '0 0 5px rgba(212,155,123,0.3)' },
-                          '50%': { boxShadow: '0 0 20px rgba(212,155,123,0.6)' },
-                        },
-                      }}
-                    />
-                  </Slide>
-                  
                   <Typography
                     variant="h1"
                     sx={{

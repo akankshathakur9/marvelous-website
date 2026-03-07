@@ -200,8 +200,8 @@ const ContactPage = () => {
         <Container maxWidth="xl" sx={{ py: { xs: 6, md: 8 } }}>
           <Grid container spacing={4}>
             {/* Contact Information */}
-            <Grid item xs={12} md={4}>
-              <Stack spacing={3}>
+            {/* <Grid item xs={12} md={4}>
+              <Stack direction="row" spacing={3}>
                 {contactInfo.map((item, index) => (
                   <Zoom in={true} timeout={1000 + index * 200} key={index}>
                     <Paper 
@@ -254,7 +254,7 @@ const ContactPage = () => {
                   </Zoom>
                 ))}
                 
-                {/* Social Media Section */}
+
                 <Zoom in={true} timeout={1800}>
                   <Paper 
                     sx={{ 
@@ -307,10 +307,131 @@ const ContactPage = () => {
                   </Paper>
                 </Zoom>
               </Stack>
+            </Grid> */}
+
+            <Grid container spacing={3}>
+              {contactInfo.map((item, index) => (
+                <Grid item xs={12} md key={index}>
+                  <Zoom in={true} timeout={1000 + index * 200}>
+                    <Paper
+                      sx={{
+                        height: "100%",
+                        p: 3,
+                        display: "flex",
+                        alignItems: "center",
+                        borderRadius: 3,
+                        border: "2px solid #9b4d3c",
+                        boxShadow: "0 5px 20px rgba(0,0,0,0.05)",
+                        transition:
+                          "transform 0.3s, box-shadow 0.3s, border-color 0.3s",
+                        "&:hover": {
+                          transform: "translateY(-6px)",
+                          boxShadow: "0 15px 30px rgba(155,77,60,0.15)",
+                          borderColor: "#d49b7b",
+                        },
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          background: item.gradient,
+                          color: "white",
+                          width: 50,
+                          height: 50,
+                          borderRadius: "50%",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          mr: 2,
+                        }}
+                      >
+                        {item.icon}
+                      </Box>
+
+                      <Box>
+                        <Typography variant="h6" fontWeight="bold">
+                          {item.title}
+                        </Typography>
+
+                        <Typography
+                          variant="body1"
+                          sx={{ color: item.color, fontWeight: 600 }}
+                        >
+                          {item.details}
+                        </Typography>
+
+                        <Typography variant="caption" color="text.secondary">
+                          {item.subdetails}
+                        </Typography>
+                      </Box>
+                    </Paper>
+                  </Zoom>
+                </Grid>
+              ))}
+
+              {/* Social Media Section */}
+              <Grid item xs={12} md>
+                <Zoom in={true} timeout={1800}>
+                  <Paper
+                    sx={{
+                      height: "100%",
+                      p: 3,
+                      borderRadius: 3,
+                      border: "2px solid #d49b7b",
+                      boxShadow: "0 5px 20px rgba(155,77,60,0.05)",
+                      transition: "transform 0.3s, box-shadow 0.3s",
+                      "&:hover": {
+                        transform: "translateY(-6px)",
+                        boxShadow: "0 15px 30px rgba(155,77,60,0.15)",
+                      },
+                    }}
+                  >
+                    <Typography
+                      variant="h6"
+                      align="center"
+                      sx={{ fontWeight: 600, color: "#9b4d3c" }}
+                    >
+                      Follow Us
+                    </Typography>
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        gap: 2,
+                        mt: 2,
+                      }}
+                    >
+                      {socialMedia.map((social, index) => (
+                        <IconButton
+                          key={index}
+                          component="a"
+                          href={social.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          sx={{
+                            background: social.gradient,
+                            color: "white",
+                            width: 45,
+                            height: 45,
+                            transition: "transform 0.3s, box-shadow 0.3s",
+                            "&:hover": {
+                              transform: "scale(1.1)",
+                              boxShadow:
+                                "0 10px 20px rgba(155,77,60,0.3)",
+                            },
+                          }}
+                        >
+                          {social.icon}
+                        </IconButton>
+                      ))}
+                    </Box>
+                  </Paper>
+                </Zoom>
+              </Grid>
             </Grid>
 
             {/* Contact Form */}
-            <Grid item xs={12} md={8}>
+            {/* <Grid item xs={12} md={8}>
               <Fade in={true} timeout={1500}>
                 <Paper 
                   sx={{ 
@@ -494,7 +615,7 @@ const ContactPage = () => {
                   </form>
                 </Paper>
               </Fade>
-            </Grid>
+            </Grid> */}
           </Grid>
         </Container>
       </Box>
